@@ -1,10 +1,12 @@
-from persistence.database_setup import create_database_and_tables
-from presentation.destination_cli import DestinationCLI
+from persistence.seed_data import seed_initial_data
+from presentation.main_cli import MainCLI
 
 
-def main():
-    create_database_and_tables()
-    app = DestinationCLI()
+def main() -> None:
+    # Initializes tables and loads sample data if not already present
+    seed_initial_data()
+
+    app = MainCLI()
     app.run()
 
 
